@@ -258,29 +258,6 @@ function EstimateFormBase({
       // Fall back cleanly to client-triggered Mailto + WhatsApp
     }
 
-    // Best-effort background Netlify Forms capture when hosted on Netlify
-    try {
-      const netlifyPayload = new URLSearchParams({
-        "form-name": "estimate-request",
-        name: fullName.trim(),
-        phone: phone.trim(),
-        email: email.trim(),
-        city,
-        service: activeServiceObj.title,
-        budgetRange: resolvedBudgetRange,
-        timeline: timelineLabel,
-        consultLang,
-        notes: notes.trim(),
-      });
-      await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: netlifyPayload.toString(),
-      });
-    } catch {
-      // Ignore outside Netlify runtime
-    }
-
     setDeliveryOutcome(outcome);
     setSubmitting(false);
     setSubmitted(true);
@@ -489,13 +466,10 @@ function EstimateFormBase({
       <form
         name="estimate-request"
         method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
         className="space-y-5"
         noValidate
       >
-        <input type="hidden" name="form-name" value="estimate-request" />
         <input type="hidden" name="service" value={activeServiceObj.title} />
         <input type="hidden" name="city" value={city} />
         <input type="hidden" name="budgetRange" value={resolvedBudgetRange} />
